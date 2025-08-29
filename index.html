@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Musik - Galang Arrauf Pramudito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Music Wave Animation */
+        .music-wave {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .music-wave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+            animation: wave 2s infinite;
+        }
+        
+        @keyframes wave {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Slide In Animations */
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Scale Animation */
+        .scale-in {
+            animation: scaleIn 0.8s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Bounce Animation */
+        .bounce-in {
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.1); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Pulse Animation */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.3); }
+        }
+        
+        /* Rotate Animation */
+        .rotate-hover:hover {
+            transform: rotate(5deg) scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        /* Typewriter Effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #3b82f6;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3b82f6; }
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-thumbnail:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+        
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail:hover .play-overlay {
+            background: rgba(59, 130, 246, 0.9);
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+        
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            border-color: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .ripple:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            animation: scaleIn 0.3s ease-out;
+        }
+        
+        .close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: #3b82f6;
+            transform: rotate(90deg);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Button Hover Effects */
+        .btn-glow:hover {
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        /* Background Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-gray-100">
+    <!-- Background Particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; width: 8px; height: 8px; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 30%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 40%; width: 10px; height: 10px; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 50%; width: 5px; height: 5px; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 60%; width: 7px; height: 7px; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 70%; width: 9px; height: 9px; animation-delay: 0.8s;"></div>
+        <div class="particle" style="left: 80%; width: 6px; height: 6px; animation-delay: 1.8s;"></div>
+        <div class="particle" style="left: 90%; width: 8px; height: 8px; animation-delay: 2.8s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-400 floating">
+                    <i class="fas fa-music mr-2"></i>Galang
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-blue-400 transition-all duration-300 hover:scale-110">Home</a>
+                    <a href="#about" class="hover:text-blue-400 transition-all duration-300 hover:scale-110">About</a>
+                    <a href="#videos" class="hover:text-blue-400 transition-all duration-300 hover:scale-110">Videos</a>
+                    <a href="#contact" class="hover:text-blue-400 transition-all duration-300 hover:scale-110">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl hover:text-blue-400 transition-all duration-300 hover:rotate-90" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 hover:text-blue-400 transition-colors" onclick="closeMobileMenu()">Home</a>
+                <a href="#about" class="block py-2 hover:text-blue-400 transition-colors" onclick="closeMobileMenu()">About</a>
+                <a href="#videos" class="block py-2 hover:text-blue-400 transition-colors" onclick="closeMobileMenu()">Videos</a>
+                <a href="#contact" class="block py-2 hover:text-blue-400 transition-colors" onclick="closeMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative">
+        <div class="container mx-auto px-6 text-center">
+            <div class="music-wave mb-8">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600 bounce-in">
+                    MUSICIAN
+                </h1>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-light mb-6 text-gray-300 fade-in typewriter">
+                Galang Arrauf Pramudito
+            </h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto slide-in-left">
+                Mahasiswa yang passionate dengan musik, suka bermain gitar dan bernyanyi
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center slide-in-right">
+                <button onclick="scrollToSection('videos')" class="glass-effect hover-glow px-8 py-4 rounded-full text-lg font-medium btn-glow ripple">
+                    <i class="fas fa-play mr-2"></i>Lihat Video
+                </button>
+                <button onclick="scrollToSection('contact')" class="border border-blue-400 hover:bg-blue-400 hover:text-black px-8 py-4 rounded-full text-lg font-medium transition-all btn-glow">
+                    <i class="fas fa-envelope mr-2"></i>Contact
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-blue-400">About Me</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                <!-- Profile Photo -->
+                <div class="text-center scroll-animate">
+                    <img src="/img/foto.jpg"" 
+                         alt="Foto Profil Galang" class="profile-img mx-auto mb-6 pulse-glow rotate-hover">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-2">Galang Arrauf Pramudito</h3>
+                    <p class="text-gray-400">Mahasiswa • Musisi</p>
+                </div>
+                
+                <!-- About Info -->
+                <div class="glass-effect p-8 rounded-2xl hover-glow scroll-animate">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">Hi, I'm Galang!</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Saya seorang mahasiswa yang passionate dengan musik. Dari kecil saya sudah suka musik, 
+                        terutama bermain gitar dan bernyanyi. Musik adalah passion saya dan cara saya 
+                        mengekspresikan diri. Saya senang menciptakan cover lagu dan bereksperimen dengan 
+                        berbagai genre musik.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center hover:transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-guitar text-blue-400 text-xl mr-4 floating"></i>
+                            <div>
+                                <h4 class="font-semibold">Instrumen Favorit</h4>
+                                <p class="text-gray-400 text-sm">Gitar Akustik & Elektrik</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center hover:transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-music text-purple-400 text-xl mr-4 floating" style="animation-delay: 1s;"></i>
+                            <div>
+                                <h4 class="font-semibold">Genre Kesukaan</h4>
+                                <p class="text-gray-400 text-sm">Pop, Rock, Indie, Acoustic</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center hover:transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-microphone text-green-400 text-xl mr-4 floating" style="animation-delay: 2s;"></i>
+                            <div>
+                                <h4 class="font-semibold">Kemampuan</h4>
+                                <p class="text-gray-400 text-sm">Gitar, Vokal, Songwriting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="videos" class="py-20 bg-gradient-to-b from-transparent to-black/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-blue-400">My Videos</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Beberapa cover lagu dan performance saya</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Video 1 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover-glow scroll-animate">
+                    <div class="video-thumbnail h-48 bg-gradient-to-br from-blue-600 to-purple-800 relative" 
+                         onclick="openVideoModal('https://drive.google.com/file/d/1JD4yMR4hfTrnju7hnrm7kikq8hUNTFOE/preview')">
+                        <img src="/img/1.jpeg" 
+                             alt="Guitar Performance" class="w-full h-full object-cover">
+                        <div class="play-overlay">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black bg-opacity-50 rounded px-2 py-1">
+                                <p class="text-white text-sm font-semibold">Performance #1</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-blue-400">Guitar Performance #1</h3>
+                        <p class="text-gray-400 text-sm">My guitar performance</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover-glow scroll-animate" style="animation-delay: 0.2s;">
+                    <div class="video-thumbnail h-48 bg-gradient-to-br from-purple-600 to-pink-800 relative" 
+                         onclick="openVideoModal('https://drive.google.com/file/d/1i3aWCFA3X82N-r0jS0ezEdy-GUPi1MV3/preview')">
+                        <img src="/img/2.jpeg" 
+                             alt="Music Performance" class="w-full h-full object-cover">
+                        <div class="play-overlay">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black bg-opacity-50 rounded px-2 py-1">
+                                <p class="text-white text-sm font-semibold">Performance #2</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-purple-400">Music Performance #2</h3>
+                        <p class="text-gray-400 text-sm">Another music performance</p>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover-glow scroll-animate" style="animation-delay: 0.4s;">
+                    <div class="video-thumbnail h-48 bg-gradient-to-br from-green-600 to-blue-800 relative" 
+                         onclick="openVideoModal('https://drive.google.com/file/d/1fHlKiodRmes1pRCTFHaWS9HDyVOtz4cn/preview')">
+                        <img src="/img/3.jpeg" 
+                             alt="Latest Performance" class="w-full h-full object-cover">
+                        <div class="play-overlay">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black bg-opacity-50 rounded px-2 py-1">
+                                <p class="text-white text-sm font-semibold">Latest Performance</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-green-400">Latest Performance #3</h3>
+                        <p class="text-gray-400 text-sm">My latest musical performance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVideoModal()">&times;</span>
+            <iframe id="videoFrame" width="100%" height="450" src="" frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-blue-400">Get In Touch</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Mari terhubung dan berbagi passion tentang musik!</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div class="glass-effect p-6 rounded-2xl hover-glow scroll-animate">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4 floating">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-400">Email</h4>
+                                <a href="mailto:galangskywalker@gmail.com" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    galangskywalker@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect p-6 rounded-2xl hover-glow scroll-animate">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-4 floating" style="animation-delay: 1s;">
+                                <i class="fab fa-whatsapp text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-green-400">WhatsApp</h4>
+                                <a href="https://wa.me/6289536477320" target="_blank" class="text-gray-400 hover:text-green-400 transition-colors">
+                                    +62 895 3647 73207
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect p-6 rounded-2xl hover-glow scroll-animate">
+                        <h4 class="font-semibold text-blue-400 mb-4">Follow Me</h4>
+                        <div class="flex justify-center space-x-6">
+                            <a href="https://instagram.com/galngg_" target="_blank" 
+                               class="w-12 h-12 bg-pink-600 rounded-lg flex items-center justify-center hover:bg-pink-700 transition-all hover:scale-110 floating">
+                                <i class="fab fa-instagram text-white text-xl"></i>
+                            </a>
+                            <a href="https://tiktok.com/@laaaangggggggg" target="_blank" 
+                               class="w-12 h-12 bg-black rounded-lg flex items-center justify-center hover:bg-gray-800 transition-all hover:scale-110 floating" style="animation-delay: 1s;">
+                                <i class="fab fa-tiktok text-white text-xl"></i>
+                            </a>
+                        </div>
+                        <p class="text-center text-gray-500 text-sm mt-4">Klik untuk mengunjungi profile saya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400 fade-in">&copy; 2025 Galang Arrauf Pramudito. Made with musical energy ♪</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('show');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('show');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = 'rgba(15, 15, 35, 0.9)';
+            } else {
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-animate elements
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Video Modal Functions
+        function openVideoModal(videoUrl) {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoFrame');
+            iframe.src = videoUrl;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoFrame');
+            iframe.src = '';
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target == modal) {
+                closeVideoModal();
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuButton = event.target.closest('button');
+            
+            if (!mobileMenu.contains(event.target) && !menuButton) {
+                mobileMenu.classList.remove('show');
+            }
+        });
+
+        // Keyboard navigation for accessibility
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeVideoModal();
+                closeMobileMenu();
+            }
+        });
+
+        // Add dynamic particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = particle.style.height = Math.random() * 10 + 4 + 'px';
+            particle.style.animationDuration = Math.random() * 3 + 3 + 's';
+            particle.style.opacity = Math.random() * 0.5 + 0.2;
+            
+            document.querySelector('.particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 3000);
+    </script>
+</body>
+</html>
